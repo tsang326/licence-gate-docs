@@ -16,37 +16,39 @@ You need a Jira Cloud site where you are a Jira admin. Testing takes about 5 min
 ## 2. Load the example
 
 1. In Jira, open **Apps → Licence Gate**.
-2. Press **Load example**. It creates a company-managed project *Licence Gate Demo* (key LGD), a release issue and seven asset issues for a fictional game, *Moonlit Orchard*. The authors are invented names; the licences are real SPDX ids. Each press creates a fresh release, so you can start over.
-3. Under **Turn on the block**, keep the key `LGD` and press **Turn on for this project**. This adds the check to the transition into Done. It needs a Jira admin.
+2. Press **Load example**. It creates a company-managed project *Licence Gate Demo* (key LGD) for a fictional game, *Moonlit Orchard*: one release issue, six asset issues linked to it, and one spare CC0 asset that is not linked yet. The authors are invented names; the licences are real SPDX ids. It also turns on the block for LGD (this needs a Jira admin). Each press creates a fresh release, so you can start over.
+3. The box under the button names the release issue, for example `LGD-1`, and says whether the block is on. Use that key below.
 
 ## 3. Try to ship
 
-1. Open the release issue named under the button (e.g. LGD-1).
+1. Open that release issue.
 2. Move it to **Done**. Jira refuses with a message like this (the order of the two assets can vary):
    > 2 assets block this release. Forest Tileset: CC BY-NC 4.0: no commercial use, and this release is commercial. | Hero Sprite Sheet: CC BY 4.0: credit to Tomas Reyes is missing from the credits.
-3. To see every asset, open the issue's **Details → Apps → Asset licences** section (on some sites it is its own section). Each asset shows *Clear*, *Check notes* or *Blocks release*, with the reason.
+3. To see every asset, open the issue's **Details → Apps → Asset licences** section (on some sites it is its own section). The first line says *Cannot ship*, *Can ship, with notes* or *Clear to ship*; the next line says whether the block is on. Each asset shows *Clear*, *Notes* or *Blocks release*, with the reason.
 
 ## 4. Fix it and ship
 
 1. Add the credit. With Confluence: open the credits page linked in the panel and add a line naming *Tomas Reyes*. Without Confluence: press **Edit credits list** in the panel, add `Hero Sprite Sheet by Tomas Reyes (CC BY 4.0)`, and save.
-2. Remove the non-commercial asset: in **Linked work items**, unlink *Forest Tileset* and link *Meadow Tileset (CC0 replacement)* instead. Or press **Mark non-commercial** if this build is a free jam version.
+2. Remove the non-commercial asset: in **Linked work items**, hover over the *Forest Tileset* row and press the unlink icon at its right end; then press **Link a work item** (the **+** next to *Linked work items*), search for *Meadow*, pick the *Meadow Tileset (CC0 replacement)* whose name ends with your release key, and press **Link**. Any link type counts. Or press **Mark non-commercial** if this build is a free jam version; the panel then shows who made that call and when.
 3. Press **Check again**, then move the release to Done. It goes through.
 
 ## 5. Use your own licence
 
-1. Create any issue in LGD and open its **Asset licences** section.
-2. Type a licence id (for example `CC-BY-SA-4.0`, `CC-BY-NC-ND-4.0`, `CC0`, `MIT`, `OFL-1.1`), an author, and tick *We changed this asset* if you like. Save.
-3. Link the issue to the release and press **Check again** on the release. Unknown ids get "needs a person to review it" and block until someone ticks *A person reviewed this licence*.
+1. Press **Load example** again for a fresh release, so the one you shipped stays shipped.
+2. Create any issue in LGD and link it to the new release (any link type). The release now shows it as *Blocks release*: a linked issue with no licence recorded counts as an asset with no licence. Press **Not an asset** if it is not one.
+3. Open the new issue's **Asset licences** section. Type a licence id (for example `CC-BY-SA-4.0`, `CC-BY-NC-ND-4.0`, `CC0`, `MIT`, `OFL-1.1`), an author, and tick *We changed this asset* if you like. Save.
+4. Press **Check again** on the release. Unknown ids get "needs a person to review it" and block until someone ticks *A person reviewed this licence*; the panel then names who ticked it and when.
 
 ## 6. Ask Rovo (only on sites with Rovo)
 
-Open Rovo chat, choose the **Licence Gate** agent, and ask "Can LGD-1 ship?". The agent calls the app's `check-release-licences` action, which returns the same verdict as the panel. The app itself calls no AI model.
+Open Rovo chat, choose the **Licence Gate** agent, and ask "Can LGD-1 ship?" (use your release key). The agent calls the app's `check-release-licences` action, which returns the same verdict as the panel. The app itself calls no AI model.
 
 ## Limits
 
 - Blocking works in company-managed projects. Team-managed projects get the verdict in the Asset licences section, because Jira does not offer app workflow checks there.
-- A credit counts when the credits text contains the author's name. The app does not check where in the game the credit appears.
-- The licence table covers 14 common licences. Anything else needs a person to review it.
+- A credit counts when a line of the credits names the author (accents and case ignored); for CC licences the app also looks for the licence name or a link on that line and adds a note when it is missing. It does not check where in the game the credits appear.
+- The app's data lives in Jira issue properties. Someone with edit rights who removes them through the REST API also removes the release from the check.
+- The licence table covers 14 common licences. Anything else, including a bare "public domain", needs a person to review it.
 - Licence Gate flags licence terms; it is not legal advice.
 
 Privacy: [privacy policy](privacy.html). Problems: [open an issue](https://github.com/tsang326/licence-gate-docs/issues).
