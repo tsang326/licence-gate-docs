@@ -29,7 +29,7 @@ You need a Jira Cloud site where you are a Jira admin. Testing takes about 5 min
 ## 4. Fix it and ship
 
 1. Add the credit. With Confluence: open the credits page linked in the panel and add a line naming *Tomas Reyes*. Without Confluence: press **Edit credits list** in the panel, add `Hero Sprite Sheet by Tomas Reyes (CC BY 4.0)`, and save.
-2. Remove the non-commercial asset: in **Linked work items**, hover over the *Forest Tileset* row and press the unlink icon at its right end; then press **Link a work item** (the **+** next to *Linked work items*), search for *Meadow*, pick the *Meadow Tileset (CC0 replacement)* whose name ends with your release key, and press **Link**. Any link type counts. Or press **Mark non-commercial** if this build is a free jam version; the panel then shows who made that call and when.
+2. Remove the non-commercial asset: in **Linked work items**, hover over the *Forest Tileset* row and press the unlink icon at its right end; then press **Link a work item** (the **+** next to *Linked work items*), search for *Meadow*, pick the *Meadow Tileset (CC0 replacement)* whose name ends with your release key, choose any relationship (for example *relates to*; every link type counts), and press **Link work item**. Or press **Mark non-commercial** if this build is a free jam version; the panel then shows who made that call and when.
 3. Press **Check again**, then move the release to Done. It goes through.
 
 ## 5. Use your own licence
