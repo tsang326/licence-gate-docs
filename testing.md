@@ -46,7 +46,7 @@ Open Rovo chat, choose the **Licence Gate** agent, and ask "Can LGD-1 ship?" (us
 ## Limits
 
 - Blocking works in company-managed projects. Team-managed projects get the verdict in the Asset licences section, because Jira does not offer app workflow checks there.
-- A credit counts when a line of the credits names the author (accents and case ignored); for CC licences the app also looks for the licence name or a link on that line and adds a note when it is missing. It does not check where in the game the credits appear.
+- A credit counts when the credits name the author, on one line or across lines (accents and case ignored); for CC licences the app also looks for the licence name or a link on the line that names the author and adds a note when it is missing. It does not check where in the game the credits appear.
 - The app's data lives in Jira issue properties. Someone with edit rights who removes them through the REST API also removes the release from the check.
 - The licence table covers 14 common licences. Anything else, including a bare "public domain", needs a person to review it.
 - Licence Gate flags licence terms; it is not legal advice.
