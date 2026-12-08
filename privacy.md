@@ -8,16 +8,17 @@ Last updated: 7 December 2026
 Licence Gate is an app for Jira and Confluence, built on Atlassian Forge by Trường Sang Võ. I, the developer, am responsible for how this app handles your data; Atlassian is not. Atlassian's own privacy policy covers Jira, Confluence and Rovo themselves.
 
 ## What the app reads
-- Jira issues that Licence Gate is used on: summary, issue links, project, and the app's own issue and project properties.
+- Jira issues that Licence Gate is used on: summary, status, issue links, project, and the app's own issue and project properties.
 - The Confluence page set as a release's credits page, if the app is installed in Confluence.
-- Your account ID and display name, when you press "Load example" (to name you as the example project's lead), and when you mark a licence as reviewed, mark an issue as not an asset, or change whether a release is commercial (to record who did it).
+- Your account ID, when you press "Load example" (to name you as the example project's lead), and when you mark a licence as reviewed, mark an issue as not an asset, or change whether a release is commercial (to record who did it).
+- Display names of the people recorded above, looked up from Jira each time the panel, the validator or the Rovo agent shows who did something. Names are not stored.
 - A project's workflow, when a Jira admin turns on the block.
 
 ## What the app stores, and where
 Everything is stored inside your own Atlassian site, as Jira issue and project properties:
-- Asset licence details you enter: asset name, licence identifier, author to credit, source, and two yes/no flags. When someone marks a licence as reviewed, their display name, account ID and the date.
-- Release settings: commercial or not (with who set it and when), which Confluence page holds the credits, or a credits list typed on the release.
-- Issues marked "not an asset", with who marked them and when.
+- Asset licence details you enter: asset name, licence identifier, author to credit, source, and two yes/no flags. When someone marks a licence as reviewed, their account ID and the date.
+- Release settings: commercial or not (with the account ID of who set it, and when), which Confluence page holds the credits, or a credits list typed on the release.
+- Issues marked "not an asset", with the account ID of who marked them, and when.
 - For each project where the block is on, a note saying so.
 - "Load example" creates a Jira project, issues and links, and, when Confluence is available, a Confluence space and page. The example data is fictional.
 
