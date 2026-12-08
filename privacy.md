@@ -3,7 +3,7 @@ title: Licence Gate privacy policy
 ---
 # Licence Gate privacy policy
 
-Last updated: 7 December 2026
+Last updated: 8 December 2026
 
 Licence Gate is an app for Jira and Confluence, built on Atlassian Forge by Trường Sang Võ. I, the developer, am responsible for how this app handles your data; Atlassian is not. Atlassian's own privacy policy covers Jira, Confluence and Rovo themselves.
 
